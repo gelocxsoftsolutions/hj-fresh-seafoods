@@ -283,18 +283,42 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ========================================== */
-  /* GALLERY ITEM INTERACTION                   */
+  /* IMAGE MODAL                                */
   /* ========================================== */
+  var modal = document.getElementById('image-modal');
+  var modalImg = modal.querySelector('.modal-content img');
+  var modalClose = modal.querySelector('.modal-close');
+  var modalOverlay = modal.querySelector('.modal-overlay');
+
   document.querySelectorAll('.gallery-item').forEach(function (item) {
     item.addEventListener('click', function () {
       var img = this.querySelector('img');
       if (img) {
         var src = img.getAttribute('src');
         if (src) {
-          window.open(src, '_blank');
+          modalImg.setAttribute('src', src);
+          modalImg.setAttribute('alt', img.getAttribute('alt') || 'Gallery image');
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
         }
       }
     });
+  });
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  modalClose.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', closeModal);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) {
+      closeModal();
+    }
   });
 
   /* ========================================== */
